@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+**/.DS_Store
+.ipynb_checkpoints/
+data/raw/
+*.csv
+!data/metrics_summary.json
+
+*.html
