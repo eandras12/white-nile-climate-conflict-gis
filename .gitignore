@@ -8,8 +8,6 @@ venv/
 .DS_Store
 **/.DS_Store
 .ipynb_checkpoints/
-data/raw/
-*.csv
-!data/metrics_summary.json
-
-*.html
+data/*.csv
+data/*.jsonl
+figures/*.html

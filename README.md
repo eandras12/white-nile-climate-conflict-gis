@@ -4,14 +4,20 @@ Reproducible Python and Google Earth Engine (GEE) notebooks analyzing the hydrol
 
 Developed as part of climate-security research at the Climate Policy Institute (Budapest, 2026). Full research context: [eandras12.github.io/research.html](https://eandras12.github.io/research.html).
 
-## Notebooks
+## Repository Layout
 
-| Notebook | Data Source | Purpose |
-|---|---|---|
-| [`notebooks/01_iod_dmi_timeseries.ipynb`](notebooks/01_iod_dmi_timeseries.ipynb) | NOAA PSL Dipole Mode Index (`dmi.had.long.csv`) | Plots the 2010–present IOD anomaly time series highlighting the 2019–2020 extreme positive phase. |
-| [`notebooks/02_chirps_precipitation_anomaly.ipynb`](notebooks/02_chirps_precipitation_anomaly.ipynb) | Google Earth Engine (`UCSB-CHG/CHIRPS/DAILY`) | Compares cumulative 2019–2020 wet-season precipitation against the 10-year baseline across South Sudan and the White Nile catchment. |
-| [`notebooks/03_sudd_sentinel2_ndwi_expansion.ipynb`](notebooks/03_sudd_sentinel2_ndwi_expansion.ipynb) | Google Earth Engine (`COPERNICUS/S2_SR_HARMONIZED`) | Computes Sentinel-2 NDWI water masks to map permanent wetland expansion along the Sudd perimeter. |
-| [`notebooks/04_sudd_ndwi_acled_conflict_overlay.ipynb`](notebooks/04_sudd_ndwi_acled_conflict_overlay.ipynb) | Sentinel-2 NDWI + ACLED conflict events | Overlays geolocated conflict heatmaps (`folium.plugins.HeatMap`) onto flooded Sudd wetland boundaries. |
+```text
+white-nile-climate-conflict-gis/
+├── notebooks/
+│   ├── 01_iod_dmi_timeseries.ipynb             # NOAA PSL DMI anomaly (2010–present)
+│   ├── 02_chirps_precipitation_anomaly.ipynb   # GEE CHIRPS 2019–2020 vs. 10-year baseline
+│   ├── 03_sudd_sentinel2_ndwi_expansion.ipynb  # GEE Sentinel-2 NDWI wetland expansion
+│   └── 04_sudd_ndwi_acled_conflict_overlay.ipynb # Sentinel-2 NDWI + ACLED conflict heatmap
+├── data/                                       # Place local CSV inputs here (see data/README.md)
+├── figures/                                    # Exported plots and map snapshots
+├── requirements.txt
+└── LICENSE
+```
 
 ## Setup & Data Access
 
@@ -24,8 +30,7 @@ Developed as part of climate-security research at the Climate Policy Institute (
    export GEE_PROJECT_ID="your-gcp-project-id"
    ```
 3. **External datasets (not redistributed here):**
-   - **NOAA PSL DMI:** Download `dmi.had.long.csv` from [NOAA PSL](https://psl.noaa.gov/gcos_wgsp/Timeseries/DMI/).
-   - **ACLED Conflict Data:** Per ACLED's Terms of Use, raw event CSV files are not redistributed in this repository. Register for an academic/research export at [acleddata.com](https://acleddata.com/) and place the South Sudan export at `south_sudan_acled.csv` before running Notebook 04.
+   See [`data/README.md`](data/README.md) for instructions on downloading `dmi.had.long.csv` (NOAA PSL) and `south_sudan_acled.csv` (ACLED). Raw ACLED CSV files are intentionally excluded per ACLED Terms of Use.
 
 ## License
 
